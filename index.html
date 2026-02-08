@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffc0cb, #ffd6e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #fff7f7;
+      padding: 2.5rem 2rem 3rem;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    img {
+      width: 260px;
+      max-width: 100%;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1, h2 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+    }
+
+    h1 { margin-bottom: 2rem; }
+    h2 { margin: 1rem 0; }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: 600;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,77,109,0.4);
+    }
+
+    #yesBtn:hover { transform: scale(1.08); }
+
+    #noBtn {
+      background: #ffe3ea;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    .success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .love-letter {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.1rem;
+      color: #444;
+      background: #fff;
+      padding: 1.2rem 1.4rem;
+      border-radius: 16px;
+      line-height: 1.6;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      margin-top: 0.5rem;
+    }
+
+    /* DARK HUG BUTTON */
+    .hug-btn {
+      margin-top: 1.3rem;
+      background: linear-gradient(135deg, #7b1e3a, #a8325e);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(123,30,58,0.45);
+    }
+
+    .hug-btn:hover { transform: scale(1.1); }
+
+    /* Hug Overlay */
+    .hug-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 192, 203, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .hug-box {
+      background: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 28px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: hugPop 0.6s ease forwards;
+    }
+
+    @keyframes hugPop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .hug-box p {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.2rem;
+      color: #444;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      animation: fall 3s linear forwards;
+      opacity: 0.8;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ASK -->
+<div class="container" id="card">
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="begging cute gif" />
+  <h1>Will you be my Valentine? 🥺❤️</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">No 😐</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="container success" id="success">
+  <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="romantic cute gif" />
+  <h2>For you, Suziee ❤️</h2>
+
+  <div class="love-letter">
+    I just wanted to say that choosing you is my favorite thing — every day.<br><br>
+    Thank you for being my comfort, my laughter, and my safe place.
+    I know I fight with you a lot, but I also love you the most and will always be your biggest supporter.<br><br>
+    <strong>LOVE YOU ALWAYS ❤️</strong>
+  </div>
+
+  <button class="hug-btn" id="hugBtn">🤍 HUG UNLOCKED 🤍</button>
+</div>
+
+<!-- HUG OVERLAY -->
+<div class="hug-overlay" id="hugOverlay">
+  <div class="hug-box">
+    <h2> One Big Hug 😍</h2>
+
+     <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif"
+            alt="two bears hugging gif"
+      style="width:200px; margin:1rem 0;"
+    />
+
+    <p>This hug is for you,<br><strong>Suziee ❤️</strong></p>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const card = document.getElementById("card");
+  const success = document.getElementById("success");
+  const hugBtn = document.getElementById("hugBtn");
+  const hugOverlay = document.getElementById("hugOverlay");
+
+  const noTexts = ["No 😐","Wait—what?","Wrong answer","Try again","Nice try 😏"];
+  noBtn.style.left = "55%";
+
+  noBtn.addEventListener("mouseenter", () => {
+    const rect = card.getBoundingClientRect();
+    noBtn.style.left = Math.random() * (rect.width - 80) + "px";
+    noBtn.style.top = Math.random() * (rect.height - 40) + "px";
+    noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+  });
+
+  yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    success.style.display = "flex";
+    confetti();
+  });
+
+  hugBtn.addEventListener("click", () => {
+    hugOverlay.style.display = "flex";
+    confetti();
+  });
+
+  hugOverlay.addEventListener("click", () => {
+    hugOverlay.style.display = "none";
+  });
+
+  function confetti() {
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.backgroundColor =
+        ["#7b1e3a","#ff4d6d","#ffc0cb","#ffd6a5"][Math.floor(Math.random()*4)];
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
